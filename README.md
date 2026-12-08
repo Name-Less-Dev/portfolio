@@ -2,7 +2,8 @@
 
 Personal portfolio built with Next.js and React Three Fiber, with a 3D hero of six RPG dice and a hidden browser mini-game.
 
-**Live site:** https://matheusbezerra-portfolio.vercel.app
+**Live site:** https://matheusbezerra-portfolio.vercel.app  
+**Source code:** https://github.com/Name-Less-Dev/portfolio
 
 ## Resumo em português
 
@@ -10,6 +11,11 @@ Portfólio pessoal de Matheus Bezerra, desenvolvedor front-end / full-stack. Fei
 com uma Hero 3D (React Three Fiber) de seis dados de RPG que reagem ao mouse, seções de
 Projetos, Habilidades, Sobre e Contato, e um mini-jogo escondido, o "Crítico Natural", na
 rota `/critico`. O conteúdo do site é em português.
+
+Tema escuro "místico/tech": fundo roxo quase preto (`#1a1625`), texto creme (`#f4ede4`),
+um único destaque âmbar (`#e8a33d`), lilás acinzentado (`#7c6a9c`) para bordas e detalhes,
+e roxo médio (`#3d3450`) para superfícies. Títulos em Fraunces, texto em Inter. Detalhes na
+seção [Visual identity](#visual-identity).
 
 ## Preview
 
@@ -23,6 +29,35 @@ rota `/critico`. O conteúdo do site é em português.
 - **Reusable section atmosphere** — `SectionAtmosphere` combines an amber radial glow (configurable position, size and strength) with a layer of small background dice; Projects, Skills, About and Contact each use it with their own composition.
 - **Navigation extras** — a side navigation (screens ≥ 1280 px) whose die icon lights up for the section in view, and a floating WhatsApp button that appears after the hero.
 - **Design tokens as CSS variables** — the palette (`--bg`, `--fg`, `--accent`, `--muted`, `--surface`) and a five-step type scale are defined once in `app/globals.css` and exposed to Tailwind.
+
+## Visual identity
+
+A dark "mystic / tech" theme built around RPG dice: a near-black violet background, warm cream text and a single amber accent that reads like candlelight. The palette has five colors and nothing else; every other shade is one of them with opacity (e.g. `bg-surface/[0.18]`, `border-muted/30`).
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `--bg` | `#1a1625` | Page background (near-black violet); also the text color on accent |
+| `--fg` | `#f4ede4` | Main text (warm cream), used at lower opacity for secondary text |
+| `--accent` | `#e8a33d` | Amber highlight: die edges, glows, hover states, focus ring, text selection, the one solid button |
+| `--muted` | `#7c6a9c` | Greyish lilac: borders, underlines, secondary details |
+| `--surface` | `#3d3450` | Mid violet: card faces, tags, glass panels (with transparency and `backdrop-blur`), the 3D dice |
+
+The tokens live in [`app/globals.css`](app/globals.css) and are exposed to Tailwind through `@theme inline`, so classes like `bg-bg`, `text-fg`, `text-accent`, `border-muted` and `bg-surface` map straight to them. The 3D materials read the same CSS variables at runtime.
+
+How the colors are used:
+
+- **One accent, used sparingly.** Amber marks what is interactive or important. Only one element on the page has a solid amber background: the "Me mande um e-mail" button in Contact; links and tags use amber only on hover.
+- **Glow instead of shadows.** Sections get a soft radial amber glow behind the content (`SectionAtmosphere`), and cards gain a faint amber glow on hover.
+- **Glass cards.** Project cards use a translucent surface (`bg-surface/[0.18]`), a thin `border-muted/30` border and `backdrop-blur`, over a layer of small floating dice.
+- **3D dice.** Semi-translucent `--surface` faces with flat shading and an amber fresnel rim (edges glow amber as they turn away from the camera), lit by a white key light and an amber point light. Background dice are smaller, matte, with `--surface` mixed 35% toward `--bg` and no rim.
+
+Typography (via `next/font/google`):
+
+- **Fraunces** (serif, weights 400/600) for the name, section titles and card titles — `font-display`.
+- **Inter** (sans-serif) for body text — `font-sans`.
+- A fixed five-step scale: `text-display` (fluid, up to 5.75rem), `text-h2` (fluid, up to 3.25rem), `text-h3` (1.5rem), `text-body` (1.0625rem, line-height 1.7) and `text-small` (0.875rem).
+
+Other theme details: `color-scheme: dark`, an amber 1px focus outline offset by 4px, amber text selection, smooth scrolling (off with reduced motion) and a favicon that is a simplified amber d20 on the background color ([`app/icon.svg`](app/icon.svg)).
 
 ## Tech stack
 
