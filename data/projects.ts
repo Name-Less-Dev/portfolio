@@ -56,6 +56,20 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "OpsBoard",
+    description:
+      "Painel de ordens de serviço full-stack: login com JWT, dois perfis, fluxo de status com controle de concorrência e importação/exportação de CSV. Mais de 1.100 testes e CI com 6 jobs.",
+    stack: ["React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Playwright"],
+    repoUrl: "https://github.com/Name-Less-Dev/opsboard",
+    liveUrl: "https://opsboard-sage.vercel.app",
+    image: {
+      src: "/projects/opsboard.png",
+      alt: "Painel do OpsBoard no tema escuro: contadores de ordens atrasadas, abertas, em andamento, concluídas e canceladas, e o resumo por status",
+      // 16:10 → o 16:9 corta ~10% da altura; ancora no topo pra manter o cabeçalho e os contadores
+      position: "50% 0%",
+    },
+  },
+  {
     title: "FoundCalc",
     description:
       "Sistema full-stack para cálculo de fundações, do banco de dados à interface de quem usa em campo.",
